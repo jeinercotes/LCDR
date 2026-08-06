@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LA CATEDRAL DEL REINO · Sede Campestre</title>
+    
+    <!-- Fuentes de Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome (Iconos) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js para Renderizado de Gráficas de Dashboard -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* ============================================================
+           VARIABLES GENERALES Y PALETA DE COLORES
+           ============================================================ */
+        :root {
+            --verde-cancha: #ffaf02;
+            --verde-claro: #f8d358;
+            --amarillo-dorado: #f1c40f;
+            --azul-profundo: #4e99fb;
+            --azul-profundo2: #0a2f5e;
+            --negro: #000000;
+            --blanco: #ffffff;
+            --rojo: #fd0808;
+            --negro-suave: #1e1e1e;
+            --gris-texto: #e0e0e0;
+            --sombra: 0 8px 24px rgba(0, 0, 0, 0.3);
+            --border-radius: 18px;
+            --bg-body: #0a0f1a;
+            --bg-card: rgba(30, 41, 59, 0.95);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --nav-bg: rgba(10, 15, 30, 0.98);
+            --whatsapp: #25d366;
+            --header-gradient: linear-gradient(135deg, #2e200a 0%, #ff8a05 100%);
+        }
+
+        /* RESETEO BASE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            padding-bottom: 90px;
+            background-image: radial-gradient(circle at 10% 20%, rgba(241, 196, 15, 0.05) 0%, transparent 60%),
+                              radial-gradient(circle at 90% 80%, rgba(78, 153, 251, 0.05) 0%, transparent 50%);
+            min-height: 100vh;
+        }
+
+        /* HEADER PRINCIPAL */
+        .app-header {
+            background: var(--header-gradient);
+            color: var(--blanco);
+            padding: 24px 20px 18px;
+            text-align: center;
+            position: relative;
+            border-bottom: 4px solid var(--amarillo-dorado);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+        }
+        .app-header::before {
+            content: "⛪";
+            position: absolute;
+            font-size: 120px;
+            opacity: 0.20;
+            right: -20px;
+            top: -30px;
+            transform: rotate(20deg);
+        }
+        .app-header h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .app-header .eslogan-principal {
+            font-family: 'Oswald', sans-serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--amarillo-dorado);
+            letter-spacing: 2px;
+        }
+
+        .app-header .subtitulo {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        /* CONTENEDORES Y TARJETAS */
+        .app-container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 20px 16px;
+        }
+
+        .app-view {
+            display: none;
+            animation: fadeIn 0.35s ease-out;
+        }
+
+        .app-view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--border-radius);
+            padding: 22px 18px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--sombra);
+        }
+
+        .card-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--amarillo-dorado);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+/* ============================================================
+                    BANNER EVENTO
+                   ============================================================ */
+        .banner-evento {
+            background: linear-gradient(135deg, rgba(10, 47, 94, 0.92) 0%, rgba(229, 8, 8, 0.85) 100%);
+            color: white;
+            border-radius: var(--border-radius);
+            padding: 24px 20px;
+            border: 2px solid var(--amarillo-dorado);
+            box-shadow: 0 0 30px rgba(241, 196, 15, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner-evento .fecha-destacada {
+            font-family: 'Oswald', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--amarillo-dorado);
+            letter-spacing: 1px;
+        }
+        .banner-evento .fecha-destacada2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--blanco);
+            letter-spacing: 1px;
+        }
+        .banner-evento .fecha-destacada3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--rojo);
+            letter-spacing: 1px;
+        }
+
+        .banner-evento .lugar {
+            font-size: 16px;
+            font-weight: 500;
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .banner-evento .lugar i {
+            color: var(--amarillo-dorado);
+        }
+
+        .banner-evento .detalle {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        /* ============================================================
+                    CARRUSEL
+                   ============================================================ */
+        .carrusel {
+            overflow: hidden;
+            width: 100%;
+            padding: 20px 0;
+        }
+
+        .wrapper {
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: 16rem;
+            gap: 2rem;
+            width: max-content;
+            animation: animate 60s linear infinite;
+        }
+
+        @keyframes animate {
+            to {
+                transform: translatex(calc(-8 * (16rem - 1rem)));
+            }
+        }
+
+        .caja-imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border: 2px solid #cfbb00;
+            overflow: hidden;
+            border-radius: 5%;
+        }
+
+        .image-banner {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin: 12px 0 4px;
+        }
+
+        .image-banner img {
+            width: 100%;
+            max-width: 170px;
+            height: auto;
+            border-radius: 14px;
+            border: 2px solid var(--amarillo-dorado);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: transform 0.2s;
+            object-fit: cover;
+        }
+
+        .image-banner img:hover {
+            transform: scale(1.03);
+        }
+
+
+ /* ============================================================
+                    EQUIPOS
+                   ============================================================ */
+        .equipos-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .equipo-card {
+            background: var(--bg-body);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 14px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.15s, border-color 0.2s, box-shadow 0.2s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .equipo-card:hover {
+            border-color: var(--amarillo-dorado);
+            box-shadow: 0 4px 16px rgba(241, 196, 15, 0.15);
+        }
+
+        .equipo-logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: white;
+            border: 2px solid var(--amarillo-dorado);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            background: radial-gradient(circle at 30% 30%, #2ecc71, #1a7a3a);
+        }
+
+        [data-theme="dark"] .equipo-logo {
+            background: radial-gradient(circle at 30% 30%, #1a7a3a, #0a2f5e);
+        }
+
+        .equipo-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .equipo-nombre {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+
+        .equipo-grupo {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+       
+
+
+
+
+        /* ============================================================
+           SECCIÓN AGENDA PREMIUM (IMAGEN DE FONDO + TEXTO ELEGANTE)
+           ============================================================ */
+        .agenda-card-premium {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 2px solid var(--amarillo-dorado);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            min-height: 250px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        /* Overlay Gradiente para legibilidad del texto */
+        .agenda-overlay {
+            background: linear-gradient(180deg, rgba(10, 15, 26, 0.2) 0%, rgba(10, 15, 26, 0.95) 85%);
+            padding: 20px;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .agenda-badge {
+            align-self: flex-start;
+            background: var(--header-gradient);
+            color: var(--blanco);
+            font-family: 'Oswald', sans-serif;
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 1px solid var(--amarillo-dorado);
+        }
+
+        .agenda-titulo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 24px;
+            color: var(--blanco);
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .agenda-grid-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .agenda-info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--gris-texto);
+        }
+
+        .agenda-info-item i {
+            color: var(--amarillo-dorado);
+            font-size: 15px;
+        }
+         /* ============================================================
+                    TABLA GOLEADORES
+                   ============================================================ */
+        .goleadores-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 16px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .goleadores-table th {
+            background: var(--azul-profundo2);
+            color: white;
+            padding: 8px 6px;
+            text-align: center;
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        .goleadores-table td {
+            padding: 8px 6px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            background: var(--bg-card);
+            color: var(--text-primary);
+        }
+
+        .goleadores-table .top-scorer {
+            border-left: 5px solid var(--amarillo-dorado);
+            background: rgba(241, 196, 15, 0.08);
+        }
+
+        .goleadores-table .goleador-pos {
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        /* ============================================================
+           SECCIÓN DASHBOARD Y GRÁFICAS (CHART.JS)
+           ============================================================ */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .chart-container {
+            position: relative;
+            background: rgba(10, 15, 26, 0.6);
+            border-radius: 14px;
+            padding: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .chart-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 15px;
+            color: var(--amarillo-dorado);
+            margin-bottom: 12px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        /* ACORDEÓN DE MINISTERIOS */
+        .accordion-item {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            margin-bottom: 8px;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            padding: 14px 16px;
+            background: rgba(10, 15, 26, 0.7);
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Oswald', sans-serif;
+            color: var(--text-primary);
+        }
+
+        .accordion-header i {
+            color: var(--amarillo-dorado);
+        }
+
+        .accordion-body {
+            padding: 14px 16px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            display: none;
+            background: var(--bg-card);
+        }
+
+        /* BOTONES */
+        .btn {
+            padding: 12px 20px;
+            background: var(--verde-cancha);
+            color: var(--blanco);
+            border: none;
+            border-radius: 12px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 16px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            width: 100%;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .profile-section {
+            text-align: center;
+        }
+
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 14px;
+            overflow: hidden;
+            border: 4px solid var(--amarillo-dorado);
+            box-shadow: 0 0 30px rgba(241, 196, 15, 0.2);
+        }
+
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-section h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 26px;
+            letter-spacing: 1px;
+        }
+
+        .eslogan-perfil {
+            font-family: 'Oswald', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--amarillo-dorado);
+            letter-spacing: 2px;
+            margin: 8px 0;
+        }
+
+        .biography {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            text-align: justify;
+            margin: 16px 0;
+        }
+
+        /* NAVEGACIÓN INFERIOR */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background: var(--nav-bg);
+            border-top: 2px solid var(--amarillo-dorado);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-secondary);
+            font-size: 10px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .nav-item i {
+            font-size: 18px;
+        }
+
+        .nav-item.active {
+            color: var(--amarillo-dorado);
+        }
+
+        /* WHATSAPP FLOTANTE */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 80px;
+            right: 18px;
+            background: var(--whatsapp);
+            color: white;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 6px 18px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER DE LA APLICACIÓN -->
+    <header class="app-header">
+        <h1>LA CATEDRAL DEL REINO</h1>
+        <div class="eslogan-principal">Sede Campestre</div>
+        <div class="subtitulo">Pastor: Mauricio Rocha</div>
+    </header>
+
+    <!-- WHATSAPP DIRECTO -->
+    <a href="https://wa.me/57323291?text=Hola,%20quisiera%20más%20información." class="whatsapp-float" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- CONTENEDOR PRINCIPAL DE LA VISTA -->
+    <main class="app-container">
+
+        <!-- ==================== VISTA INICIO ==================== -->
+        <section id="view-inicio" class="app-view active">
+            
+            <div class="banner-evento">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+                    <div>
+                     <!--   <div style="font-size:14px; opacity:0.8; text-transform:uppercase; letter-spacing:1px;">📢 Encuentro Final</div> -->
+                        <div class="fecha-destacada2">AGOSTO</div>
+                        <div class="fecha-destacada"><i class="fa-solid fa-bullhorn"></i>  TEMA DEL MES:</div>
+                        
+                       <!-- <div class="fecha-card"><i class="fa-solid fa-calendar-days"></i> AGOSTO</div>-->
+                        <div class="fecha-destacada3"><i class="fa-solid fa--dot"></i>DISCIPLINA</div>
+              <section id="galeria">
+                    <div class="carrusel">
+                        
+                        <div class="wrapper">
+                            <div class="caja-imagen"><img src="img/p1.png" alt="Imagen 1"></div>
+                            <div class="caja-imagen"><img src="img/p2.png" alt="Imagen 2"></div>
+                            <div class="caja-imagen"><img src="img/p3.png" alt="Imagen 3"></div>
+                            <div class="caja-imagen"><img src="img/p4.png" alt="Imagen 4"></div>
+                           
+                            <div class="caja-imagen"><img src="img/p1.png" area-hidden="true"></div>
+                            <div class="caja-imagen"><img src="img/p2.png" area-hidden="true"></div>
+                            <div class="caja-imagen"><img src="img/p3.png" area-hidden="true"></div>
+                            <div class="caja-imagen"><img src="img/p4.png" area-hidden="true"></div>                                                      
+                        </div>
+                    </div> 
+                    </div>
+                  <!--  <div style="font-size:44px; opacity:0.3;">⛪</div>-->
+                </div>
+                 <div class="detalle">
+                  <!--  <span><i class="fa-solid fa-users"></i> EQUIPO PANA VS SELLO ROJO FC </span> -->
+                    <br>        
+                    <span style="font-style: italic;"><i class="fa-solid fa-angles-left" style="color: rgb(255, 212, 59)"></i> Una Vida <strong>disciplinada</strong> no nace de un momento de inspiración, sino de una desición diaria de permanecer fiel a Dios.<i class="fa-solid fa-angles-right" style="color: rgb(255, 212, 59);"></i> </span>
+               <!-- </div>
+                <div style="margin-top:14px; padding:12px; background: var(--bg-body); border-radius:12px; border-left:4px solid var(--verde-claro);">
+                    <img style="max-width: 100%; height: auto; display: block;" src="img/final2.png" alt="Final">
+                    -->
+                </div> 
+            </div>
+            <br>
+            <div class="card">
+                <div class="card-title"><i class="fa-solid fa-share-nodes"></i> Nuestras Redes</div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <a href="https://www.facebook.com/LaCatedralDelReinolcdr/" target="_blank" class="btn" style="background:#1877F2;"><i class="fa-brands fa-facebook"></i> Facebook</a>
+                    <a href="https://www.instagram.com/lcdr.calle17_/" target="_blank" class="btn" style="background:#e1306c;"><i class="fa-brands fa-instagram"></i> Instagram</a>
+                </div>
+            </div>
+        </section>
+ <!-- ==========================================================
+         VISTA LIDERES
+        ========================================================== -->
+        <div id="view-equipos" class="app-view">
+            <div class="card">
+                <div class="card-title"><i class="fa-solid fa-shield-halved"></i> Ministerios</div>
+                <p style="font-size:13px; color:var(--text-secondary); margin-bottom:14px;">
+                    Toca cualquier Ministerio para ver su integrantes.
+                </p>
+                <div class="equipos-grid" id="equipos-container"></div>
+            </div>
+        </div>
+        <!-- ==================== VISTA AGENDA (DESIGN IMPROVED) ==================== -->
+        <section id="view-agenda" class="app-view">
+            <div class="card-title"><i class="fa-solid fa-calendar-days"></i> Calendario de Eventos</div>
+            
+            <!-- TARJETA AGENDA: RED DE HOMBRES -->
+            <article class="agenda-card-premium" style="background-image: url('img/redhombres.png');">
+                <div class="agenda-overlay">
+                    <span class="agenda-badge">Red de Hombres</span>
+                    <h3 class="agenda-titulo">Encuentro de Liderazgo Masculino</h3>
+                    <div class="agenda-grid-info">
+                        <div class="agenda-info-item"><i class="fa-solid fa-calendar"></i> Lunes del Mes</div>
+                        <div class="agenda-info-item"><i class="fa-solid fa-clock"></i> 7:00 PM</div>
+                        <div class="agenda-info-item"><i class="fa-solid fa-location-dot"></i> CC Guatapurí</div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- TARJETA AGENDA: RED DE MUJERES -->
+            <article class="agenda-card-premium" style="background-image: url('img/redmujeres.png');">
+                <div class="agenda-overlay">
+                    <span class="agenda-badge">Red de Mujeres</span>
+                    <h3 class="agenda-titulo">Congreso de Mujeres Virtuosas</h3>
+                    <div class="agenda-grid-info">
+                        <div class="agenda-info-item"><i class="fa-solid fa-calendar"></i> Miércoles del Mes</div>
+                        <div class="agenda-info-item"><i class="fa-solid fa-clock"></i> 6:30 PM</div>
+                        <div class="agenda-info-item"><i class="fa-solid fa-location-dot"></i> Sede Campestre</div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- TARJETA AGENDA: RED DE PAREJAS -->
+            <article class="agenda-card-premium" style="background-image: url('img/redparejas.png');">
+                <div class="agenda-overlay">
+                    <span class="agenda-badge">Red de Parejas</span>
+                    <h3 class="agenda-titulo">Cena & Taller Matrimonial</h3>
+                    <div class="agenda-grid-info">
+                        <div class="agenda-info-item"><i class="fa-solid fa-calendar"></i> Viernes Quincenal</div>
+                        <div class="agenda-info-item"><i class="fa-solid fa-clock"></i> 7:30 PM</div>
+                        <div class="agenda-info-item"><i class="fa-solid fa-location-dot"></i> Salón Principal</div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- ==================== VISTA DASHBOARD (GRÁFICAS CONFIGURABLES) ==================== -->
+        <section id="view-dashboard" class="app-view">
+            <div class="card">
+                <div class="card-title"><i class="fa-solid fa-chart-line"></i> Dashboard General de la Iglesia</div>
+                <p style="font-size:12px; color:var(--text-secondary); margin-bottom:16px;">Métricas actualizadas de asistencias, miembros y consolidación por redes.</p>
+                
+                <div class="dashboard-grid">
+                    <!-- Gráfica 1: Asistencia General -->
+                    <div class="chart-container">
+                        <div class="chart-title">Asistencia General vs Meta</div>
+                        <canvas id="chartAsistenciaGeneral"></canvas>
+                    </div>
+
+                    <!-- Gráfica 2: Asistencia por Red -->
+                    <div class="chart-container">
+                        <div class="chart-title">Asistencia Promedio por Red</div>
+                        <canvas id="chartAsistenciaRedes"></canvas>
+                    </div>
+
+                    <!-- Gráfica 3: Crecimiento de Miembros General -->
+                    <div class="chart-container">
+                        <div class="chart-title">Crecimiento de Miembros (Histórico)</div>
+                        <canvas id="chartCrecimiento"></canvas>
+                    </div>
+
+                    <!-- Gráfica 4: Estado Civil de la Congregación -->
+                    <div class="chart-container">
+                        <div class="chart-title">Distribución por Estado Civil</div>
+                        <canvas id="chartEstadoCivil"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+<!-- ==========================================================
+        VISTA DE PETICIONES
+        ========================================================== -->
+        <div id="view-peticiones" class="app-view">
+            
+            <div class="card">
+                <div class="card-title"><i class="fa-solid fa-calendar-check"></i> Peticiones</div>
+                
+                <div style="margin-top:14px; padding:12px; background: var(--bg-body); border-radius:12px; border-left:4px solid var(--verde-claro);">
+                    <img style="max-width: 100%; height: auto; display: block;" src="img/peticion.png" alt="Proximo Partido">
+                <div style="background: var(--bg-body); padding:14px 16px; border-radius:12px; margin-top:10px; align-items:center; gap:12px; border-left:4px solid var(--amarillo-dorado);">
+                    
+                    
+                     <span><i class="fa-solid fa-book-bible" style="color: rgb(255, 212, 59);"></i> <strong>Filipenses 4:6: </strong> «Por nada estéis afanosos, sino sean conocidas vuestras peticiones delante de Dios en toda oración y ruego, con acción de gracias».</span>
+                     <br> <br>
+                    <span><i class="fa-solid fa-book-bible" style="color: rgb(255, 212, 59);"></i> <strong>1 Juan 5:14: </strong> «Y esta es la confianza que tenemos en él, que si pedimos alguna cosa conforme a su voluntad, él nos oye».</span>                    
+                    <br> <br>
+                    <span><i class="fa-solid fa-book-bible" style="color: rgb(255, 212, 59);"></i> <strong>Marcos 11:24: </strong>«Por tanto, os digo que todo lo que pidiereis orando, creed que lo recibiréis, y os vendrá».</span>
+                    <br> <br>
+                   </div>
+                
+                </div>
+                <br> <br>           
+                        <P>"No cargues tus batallas a solas; permítenos llevar tus necesidades en oración."</P> <br><br>
+                  <a href="https://forms.gle/8pbdvMZ5EyYRcpiq9" 
+                   target="_blank" class="btn" style="background:var(--verde-cancha);">
+                   <i class="fa-solid fa-hands-holding-circle" style="color: rgb(255, 255, 255)"></i> BUZON DE PETICIONES.
+                </a>
+
+            </div>
+        </div>
+       
+  <!-- ==========================================================
+        VISTA CUMPLEAÑOS
+        ========================================================== -->
+       <div id="view-goleadores" class="app-view">
+            <div class="card">
+                <div class="card-title"><i class="fa-solid fa-gift" style="color: rgb(255, 212, 59);"></i> CUMPLEAÑOS  DEL  MES</div>
+                <p style="font-size:26px; color:var(--blanco); margin-bottom:14px;">
+                   <strong>AGOSTO</strong>
+                        </p>
+               <div id="goleadores-container"></div>
+                          </div>
+        </div>
+
+        <!-- ==================== VISTA REGISTRO ==================== -->
+        <div id="view-inscripcion" class="app-view">
+            <div class="card">
+                <div class="card-title"><i class="fa-solid fa-file-signature"></i> REGISTRO</div>
+                <p style="font-size:13px; color:var(--text-secondary); margin-bottom:14px;">Completa el formulario.</p>
+                <div style="margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.1); text-align:center;">
+                    <p style="font-size:13px; color:var(--text-secondary); margin-bottom:10px;">Si no esta registrado te invitamos a llenar el siguiente formulario en Google Forms</p>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSernaA-qfopNNU0DYP6hOyAi0jplLjlkfp1oG_Z6_KCTa03dg/viewform" target="_blank" class="btn btn-success" style="font-size:15px; background:#faaf0d;">
+                        <i class="fa-brands fa-google" style="color:#ffffff;"></i> Registro Miembros LCDR
+                    </a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-title"><i class="fa-solid fa-file-signature"></i> ENCUENTROS DE NUTRICIÓN DE LCDR </div>
+                <p style="font-size:13px; color:var(--text-secondary); margin-bottom:14px;">Completa el formulario.</p>
+                <div style="margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.1); text-align:center;">
+                    <p style="font-size:13px; color:var(--text-secondary); margin-bottom:10px;">Registra el Encuentro llenando el formulario en Google Forms al finalizar registra la asistencia.</p>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSernaA-qfopNNU0DYP6hOyAi0jplLjlkfp1oG_Z6_KCTa03dg/viewform" target="_blank" class="btn btn-success" style="font-size:15px; background:#faaf0d;">
+                        <i class="fa-brands fa-google" style="color:#ffffff;"></i> Registro De Encuentro LCDR
+                    </a>
+                </div>
+            </div> 
+            <div class="card">
+                <div class="card-title"><i class="fa-solid fa-file-signature"></i> ASISTENCIA ENCUENTROS </div>
+                <p style="font-size:13px; color:var(--text-secondary); margin-bottom:14px;">Completa el formulario.</p>
+                <div style="margin-top:16px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.1); text-align:center;">
+                    <p style="font-size:13px; color:var(--text-secondary); margin-bottom:10px;">Registra la Asistencia llenando el formulario en Google Forms</p>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSernaA-qfopNNU0DYP6hOyAi0jplLjlkfp1oG_Z6_KCTa03dg/viewform" target="_blank" class="btn btn-success" style="font-size:15px; background:#faaf0d;">
+                        <i class="fa-brands fa-google" style="color:#ffffff;"></i> Registro De Asistencia LCDR
+                    </a>
+                </div>
+            </div>      
+
+        </div>
+
+        <!-- ==================== VISTA MINISTERIOS ==================== -->
+        <div id="view-reglamento" class="app-view">
+            <div class="card">
+                <div class="card-title"><i class="fa-solid fa-scale-balanced"></i> MINISTERIOS</div>
+               <div>
+                <div style="margin-top:14px; padding:12px; background: var(--bg-body); border-radius:12px; border-left:4px solid var(--verde-claro);">
+                    <img style="max-width: 100%; height: auto; display: block;" src="img/organigrama.png" alt="Reglas">
+                </div>
+               </div>
+               <br>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">RED DE HOMBRES<i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="accordion-body">Un ministerio dedicado a fortalecer el carácter y el liderazgo de los hombres conforme a los principios bíblicos. Su propósito es formar hombres íntegros, comprometidos con Dios, su familia, la iglesia y la sociedad, mediante reuniones, discipulados y actividades de crecimiento espiritual.</div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">RED DE MUJERES<i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="accordion-body">Espacio diseñado para acompañar, fortalecer y empoderar a las mujeres en su caminar con Dios. A través de enseñanzas, tiempos de oración y comunión, promueve el crecimiento espiritual, emocional y familiar, formando mujeres de fe que impactan su entorno.</div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">RED DE JÓVENES <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="accordion-body">Ministerio dirigido a jóvenes que desean conocer más de Dios y desarrollar una relación auténtica con Jesucristo. Busca inspirarlos a vivir con propósito, formar líderes y ser una influencia positiva en su generación mediante actividades, discipulados y encuentros.</div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">TEENS <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="accordion-body">Ministerio enfocado en adolescentes, brindándoles un ambiente dinámico y seguro donde pueden aprender los valores del Reino de Dios, fortalecer su identidad en Cristo y desarrollar amistades saludables mientras crecen en su fe.</div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">RED DE PAREJAS <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="accordion-body">Ministerio orientado al fortalecimiento de los matrimonios y relaciones de pareja. Su objetivo es promover hogares sólidos, saludables y fundamentados en la Palabra de Dios mediante enseñanzas, consejería y espacios de crecimiento en pareja.</div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">REDES TRANSVERSALES <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="accordion-body">Ministerio encargado de integrar, coordinar y fortalecer la comunicación y el trabajo colaborativo entre las diferentes redes y ministerios de la iglesia, promoviendo la unidad, el servicio y el cumplimiento de la visión institucional.</div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">LÍDER AUDIOVISUALES <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="accordion-body">Responsable de la producción técnica durante los servicios y eventos de la iglesia, incluyendo sonido, iluminación, proyección de contenido y transmisión audiovisual, garantizando una experiencia de excelencia para la congregación.</div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">LÍDER CEDROS CREATIVOS <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="accordion-body">Ministerio encargado del desarrollo creativo de la iglesia, diseñando recursos visuales, contenido gráfico, campañas, fotografía y estrategias de comunicación que reflejen la identidad y visión de la Catedral del Reino.</div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">LÍDER PRODUCCIÓN <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="accordion-body">Coordina la planificación y ejecución técnica y operativa de servicios, conferencias y eventos especiales, asegurando que cada actividad se desarrolle con organización, calidad y excelencia.</div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">LÍDER LOGÍSTICA <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="accordion-body">Ministerio responsable de la organización y coordinación de los recursos humanos, materiales y espacios necesarios para el desarrollo eficiente de cada reunión y evento de la iglesia.</div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">LÍDER VOLUNTARIOS <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="accordion-body"><strong>Lider:</strong> Jeiner Cotes
+                    <br> <br>
+                    Encargado de reclutar, capacitar, organizar y acompañar a los servidores de la iglesia, promoviendo una cultura de servicio con excelencia, compromiso y amor por la obra de Dios.
+                    </div>
+            
+                </div>
+
+                <div>
+                 <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">LÍDER CATEDRAL KIDS <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="accordion-body"><strong>Lider:</strong> Jeiner Cotes
+                    <br> <br>
+                    Ministerio infantil enfocado en enseñar a los niños los principios de la Palabra de Dios de manera creativa, segura y divertida, formando desde temprana edad una generación que ama y sigue a Jesucristo.
+                </div>
+                </div>  
+                
+                
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">LÍDER CEDROS MÚSICA <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="accordion-body"><strong>Lider:</strong> Jeiner Cotes
+                    <br> <br>
+                   Ministerio de adoración responsable de dirigir la alabanza durante los servicios y eventos. Su propósito es conducir a la congregación a una experiencia de adoración genuina mediante la música, la excelencia y la guía del Espíritu Santo.
+                </div></div>
+
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">LÍDER GESTIÓN DEL RIESGO <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="accordion-body"><strong>Lider:</strong> Jeiner Cotes
+                    <br> <br>
+                    Ministerio encargado de implementar medidas de prevención, seguridad y atención ante emergencias durante las actividades de la iglesia, velando por el bienestar y la protección de toda la congregación.
+                </div></div>
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">LÍDER PRIMERA IMPRESIÓN <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="accordion-body"><strong>Lider:</strong> Jeiner Cotes
+                    <br> <br>
+                    Ministerio que brinda una cálida bienvenida a cada persona que visita la iglesia. Su misión es generar un ambiente de amor, hospitalidad y servicio desde el primer contacto, reflejando el corazón de Cristo y haciendo que cada visitante se sienta valorado y en casa.
+                        <br>
+                        <br>
+    <a href="https://wa.me/573232915?text=Hola%20Jorge,%20quiero%20unirme%20al%20Mundial%20Del%20Valle" 
+                   target="_blank" class="btn" style="background:var(--verde-cancha);">
+                   <i class="fa-solid fa-hands-holding-circle" style="color: rgb(255, 255, 255)"></i> UNETE
+                </a>
+                    </div>   </div>  </div>  
+                
+            </div>
+        </div>
+
+        <!-- ==================== VISTA PASTOR ==================== -->
+                    
+            <div id="view-lider" class="app-view">
+            <div class="card profile-section">
+                <div class="profile-img">
+                    <img src="img/catedral.png" alt="Pastor">
+                </div>
+                <h2>MAURICIO ROCHA</h2>
+                <p style="color:var(--text-secondary); font-size:14px; margin-top:8px;">Pastor Principal - La Catedral del Reino Sede Campestre</p>
+                <p style="font-size:13px; line-height:1.6; margin: 14px 0; color:var(--text-primary);">
+                    Dedicado al servicio del Señor, formando discípulos y guiando vidas hacia la restauración espiritual y familiar.
+                </p>
+               <!-- <p style="color:var(--amarillo-dorado); font-weight:600; font-size:15px;">Líder Cristianao · Gestor Social</p>-->
+                <div class="eslogan-perfil">PASTOR</div>
+                <p class="biography">
+                    El <strong>Pastor Mauricio Rocha</strong>  es un líder cristiano comprometido con la enseñanza de la Palabra de Dios y el fortalecimiento de la fe de las familias. Como pastor de la Catedral del Reino – Sede Campestre, dedica su ministerio a guiar a las personas hacia una relación genuina con Jesucristo, promoviendo principios bíblicos, restauración, crecimiento espiritual y servicio a la comunidad. Su visión está enfocada en formar discípulos, desarrollar líderes e impactar vidas con el mensaje de esperanza, amor y transformación del Reino de Dios. 
+                    <br><br>
+                    
+                </p>
+                <a href="https://wa.me/573232915?text=Hola,%pastor.%¡Dios%le%bendiga!%Me%gustaría%hablar%con%usted%cuando%tenga%un%momento%disponible.%¿Podría%indicarme%cuándo%le%queda%bien?%Muchas%gracias." 
+                   target="_blank" class="btn" style="background:var(--verde-cancha);">
+                   <i class="fa-solid fa-hands-holding-circle" style="color: rgb(255, 255, 255)"></i> UNETE
+                </a>
+            </div>
+
+            <div class="card profile-section">
+                <div class="profile-img">
+                    <img src="img/catedral.png" alt="Pastor">
+                </div>
+                <h2>JUAN CARLOS MALDONADO</h2>
+              <!-- <p style="color:var(--amarillo-dorado);  font-weight:600; font-size:15px;">Líder Cristianao · Gestor Social</p>-->
+                <div class="eslogan-perfil">COPASTOR</div>
+                <p class="biography">
+                    El <strong>Copastor Juan Carlos Maldonado</strong>  es un siervo de Dios comprometido con el servicio, el discipulado y el crecimiento espiritual de la congregación. En la Catedral del Reino – Sede Campestre, trabaja de la mano con el Pastor Principal, fortaleciendo la visión ministerial a través de la enseñanza de la Palabra, el acompañamiento pastoral y la formación de nuevos líderes. Su ministerio se caracteriza por la humildad, la dedicación y el deseo de ver vidas transformadas por el poder de Jesucristo, promoviendo la unidad, el amor y los valores del Reino de Dios. 
+                    <br><br>
+                    
+                </p>
+                <a href="https://wa.me/573232915?text=Hola,%copastor.%¡Dios%le%bendiga!%Quisiera%conversar%con%usted%sobre%un%tema.%Cuando%tenga%un%espacio,%¿me%podría%indicar%cuándo%podemos%hablar?%Gracias." 
+                   target="_blank" class="btn" style="background:var(--verde-cancha);">
+                   <i class="fa-solid fa-hands-holding-circle" style="color: rgb(255, 255, 255)"></i> UNETE
+                </a>
+            </div>
+
+
+            <div class="card profile-section">
+                <div class="profile-img">
+                    <img src="img/catedral.png" alt="Pastor">
+                </div>
+                <h2>NIMIA</h2>
+               <!-- <p style="color:var(--amarillo-dorado); font-weight:600; font-size:15px;">Líder Cristianao · Gestor Social</p>-->
+                <div class="eslogan-perfil">LIDER DE CONCEJERIA</div>
+                <p class="biography">
+                    <strong>Nimia es la líder del Ministerio de Consejería</strong> de la Catedral del Reino – Sede Campestre, donde sirve con amor, sabiduría y un profundo compromiso por el bienestar espiritual y emocional de las personas. Su labor está enfocada en brindar acompañamiento, orientación y apoyo basado en los principios de la Palabra de Dios, ayudando a las familias y a cada creyente a encontrar esperanza, restauración y dirección en Cristo. Con un corazón dispuesto al servicio, trabaja en la formación y fortalecimiento de quienes buscan crecer en su relación con Dios y vivir conforme al propósito que Él tiene para sus vidas.
+                    <br><br>
+                    
+                </p>
+                <a href="https://wa.me/573232915?text=Hola,%líder.%¡Dios%le%bendiga!%Quisiera%conversar%con%usted%sobre%una%consejeria.%Cuando%tenga%un%espacio%disponible,%¿podría%avisarme%para%hablar?%Muchas%gracias" 
+                   target="_blank" class="btn" style="background:var(--verde-cancha);">
+                   <i class="fa-solid fa-hands-holding-circle" style="color: rgb(255, 255, 255)"></i> UNETE
+                </a>
+            </div>
+        </div>
+      
+
+    </main>
+
+    <!-- NAVEGACIÓN INFERIOR PUESTA CON CLASES LIMPIAS -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" onclick="switchView('inicio', this)"><i class="fa-solid fa-house"></i><span>Inicio</span></button>
+         <button class="nav-item" onclick="switchView('equipos', this)"><i class="fa-solid fa-people-group"></i><span>Lideres</span></button>
+       
+        <button class="nav-item" onclick="switchView('agenda', this)"><i class="fa-solid fa-calendar-days"></i><span>Agenda</span></button>
+        <button class="nav-item" onclick="switchView('dashboard', this)"><i class="fa-solid fa-chart-pie"></i><span>Dash.</span></button>
+        <button class="nav-item" onclick="switchView('peticiones', this)"><i class="fa-solid fa-hands-praying"></i><span>Peti.</span></button>
+        <button class="nav-item" onclick="switchView('inscripcion', this)"><i class="fa-solid fa-file-signature"></i><span>Registro</span></button>
+        <button class="nav-item" onclick="switchView('reglamento', this)"><i class="fa-solid fa-sitemap"></i><span>Minis.</span></button>
+        <button class="nav-item" onclick="switchView('goleadores', this)"><i class="fa-solid fa-gift" ></i><span>Cumplea.</span></button> 
+        <button class="nav-item" onclick="switchView('lider', this)"><i class="fa-solid fa-user"></i><span>Pastor</span></button>
+
+    </nav>
+
+    <!-- ==================== LÓGICA JAVASCRIPT ==================== -->
+    <script>
+       
+
+        const DATOS_EQUIPOS = [
+            // MINISTERIO DE CONSOLIDACION
+            { nombre: 'RED DE HOMBRES', grupo: 'MINISTERIO DE CONSOLIDACION', logo: 'img/redhombres.png', capitan: 'TAYLOR BARRERA', jugadores: ['JORGE MARTINEZ', 'EMERSON RESTRESPO', 'CARLOS RANGEL', 'JUAN JIMÉNEZ', 'EMANUEL CORDERO', 'YEISON NORIEGA', 'SAMIR MORENO', 'JUGADOR 9', 'JUGADOR 10', 'JUGADOR 11', 'JUGADOR 12'] },
+            { nombre: 'RED DE MUJERES', grupo: 'MINISTERIO DE CONSOLIDACION', logo: 'img/redmujeres.png', capitan: 'JUAN CAMILO ROSADO', jugadores: ['KEINER PEREZ', 'ROBERTO RESTREPO', 'EDWIN MONTAÑO', 'MOISES NIETO', 'DIEGO PERALTA', 'ALFONSO VALLE', 'JOSE MARTINEZ', 'HUGO PEÑA', 'JAIME ARIAS', 'JOSE GENECCO', 'RAMIRO RAMOS'] },
+            { nombre: 'RED DE JOVENES', grupo: 'MINISTERIO DE CONSOLIDACION', logo: 'img/catedral.png', capitan: 'JORGE ANDRES PANA', jugadores: ['JUGADOR 1', 'JUGADOR 3', 'JUGADOR 4', 'JUGADOR 5', 'JUGADOR 6', 'JUGADOR 7', 'JUGADOR 8', 'JUGADOR 9', 'JUGADOR 10', 'JUGADOR 11', 'JUGADOR 12'] },
+            { nombre: 'TEMS', grupo: 'MINISTERIO DE CONSOLIDACION', logo: 'img/catedral.png', capitan: 'LUIS NAYITH USUGA', jugadores: ['YEISON GARCIA', 'FRAILER CAMARGO', 'JUAN DANIEL AMAYA', 'YEFFREY PEREZ' ,'YEISON COTES', 'IVAN JIMENEZ', 'SANTIAGO GOMEZ', 'RICARDO VILLEGAS', 'SANTIAGO PISCIOTTY', 'DANIEL VALLE OLIVERA', 'PEDRO ORTEGA', 'IVAN FONTALVO'] },
+            { nombre: 'RED DE PAREJAS', grupo: 'MINISTERIO DE CONSOLIDACION', logo: 'img/redparejas.png', capitan: 'LUIS NAYITH USUGA', jugadores: ['YEISON GARCIA', 'FRAILER CAMARGO', 'JUAN DANIEL AMAYA', 'YEFFREY PEREZ' ,'YEISON COTES', 'IVAN JIMENEZ', 'SANTIAGO GOMEZ', 'RICARDO VILLEGAS', 'SANTIAGO PISCIOTTY', 'DANIEL VALLE OLIVERA', 'PEDRO ORTEGA', 'IVAN FONTALVO'] },
+            { nombre: 'REDES TRANSVERSALES', grupo: 'MINISTERIO DE CONSOLIDACION', logo: 'img/catedral.png', capitan: 'LUIS NAYITH USUGA', jugadores: ['YEISON GARCIA', 'FRAILER CAMARGO', 'JUAN DANIEL AMAYA', 'YEFFREY PEREZ' ,'YEISON COTES', 'IVAN JIMENEZ', 'SANTIAGO GOMEZ', 'RICARDO VILLEGAS', 'SANTIAGO PISCIOTTY', 'DANIEL VALLE OLIVERA', 'PEDRO ORTEGA', 'IVAN FONTALVO'] },
+            
+            
+            // Grupo B
+            { nombre: 'LIDER AUDIO VISUALES', grupo: 'PRODUCTOR DE SERVICIO', logo: 'img/catedral.png', capitan: 'ANDRES GAMEZ', jugadores: ['JUAN YEPEZ', 'CAMILO MEJIA', 'JOSE ORTIZ', 'SEBADTIAN ROJAS', 'AVIS FLOREZ', 'CARLOS REYES', 'MIGUEL JUNIOR', 'LEANDRO PEREZ', 'ANDRES QUIMBAYO', 'JEFERSON VILLAR', 'JHON PEREZ'] },
+            { nombre: 'LIDER CEDROS CREATIVOS', grupo: 'PRODUCTOR DE SERVICIO', logo: 'img/catedral.png', capitan: 'JOSE GALVIS', jugadores: ['JOIMAR IBARRA', 'ELKIN BACCI', 'FABIAN MARTINEZ', 'JUNIOR SANCHEZ', 'DEIVIS LEMUS', 'SAUL ROJAS', 'GUSTAVO HERRERA', 'DUVAN BACCI', 'JESUS CONRADO', 'JUGADOR 11', 'JUGADOR 12'] },
+            { nombre: 'LIDER PRODUCCION', grupo: 'PRODUCTOR DE SERVICIO', logo: 'img/catedral.png', capitan: 'JULIO CESAR BOLAÑO', jugadores: ['JOSE TOMAS', 'NOGAR BOLAÑOS', 'FAIDER BASTIDA CASTRILLO', 'NOKEIBER BOLAÑOS', 'JUNIOR TORRES', 'AMETH SANCHEZ', 'MARTIN SANCHEZ', 'MISAEL VERGARA', 'JHONATAN ANDRES CARO LOPEZ', 'LUIS PEREZ', 'CARLOS ACOSTA'] },
+           // { nombre: 'ELITE FC', grupo: 'DE SERVICIO', logo: 'img/elite.jpg', capitan: 'NICOLAS ROMERO', jugadores: ['NEIFER LUJAN', 'OLGER JIMENEZ', 'JOSE CUESTA', 'LUIS DAZA', 'JOSE TUIRAN', 'RAFAEL CAMACHO', 'DANIEL BRAVO', 'TOMAS JUNIOR', 'DIEGO SOLANO', 'ROBERTO ACOSTA', 'ANDRES GRANADOS'] },
+            // Grupo C
+            
+            { nombre: 'LIDER LOGÍSTICA', grupo: 'DEPARTAMENTO DE SERVICIO', logo: 'img/catedral.png', capitan: 'JAFET VALENCIA CARRILLO', jugadores: ['JOSE MENDEZ', 'ANGEL RIVERA', 'ANDRES CASTRO', 'JAVIER MARULANDA', 'JUAN ALGARIN', 'JESUS CASTILLO', 'MIGUEK SUAREZ', 'YORYI CASTILLO', 'GLEIDER CASTILLO', 'CAMILO PEDRAZA', 'RAFAEL GONZALEZ', 'JHONATAN RUEDA', 'JESUS MOLINA', 'SEBASTIAN ALVAREZ'] },
+            { nombre: 'LIDER CONEXIÓN', grupo: 'DEPARTAMENTO DE SERVICIO', logo: 'img/catedral.png', capitan: 'ANDRES FELIPE JIMENEZ ', jugadores: ['KEVIN AMARIS', 'JESUS MACEA', 'ALEX SANCHEZ', 'ALEXANDER PADILLA', 'ADRIAN REMOLINA', 'RAFAEL ROJANO', 'OSCAR AVENDAÑO', 'EDGARDO GUTIERREZ', 'JAIDER SANCHEZ', 'JORGE GALEANO', 'EDWIN MORENO', 'CARLOS LAMARCA'] },                    
+            { nombre: 'LIDER VOLUNTARIOS', grupo: 'DEPARTAMENTO DE SERVICIO', logo: 'img/catedral.png', capitan: 'JAFET VALENCIA CARRILLO', jugadores: ['JOSE MENDEZ', 'ANGEL RIVERA', 'ANDRES CASTRO', 'JAVIER MARULANDA', 'JUAN ALGARIN', 'JESUS CASTILLO', 'MIGUEK SUAREZ', 'YORYI CASTILLO', 'GLEIDER CASTILLO', 'CAMILO PEDRAZA', 'RAFAEL GONZALEZ', 'JHONATAN RUEDA', 'JESUS MOLINA', 'SEBASTIAN ALVAREZ'] },
+            { nombre: 'LIDER CATEDRAL KIDS', grupo: 'DEPARTAMENTO DE SERVICIO', logo: 'img/catedral.png', capitan: 'ANDRES FELIPE JIMENEZ ', jugadores: ['KEVIN AMARIS', 'JESUS MACEA', 'ALEX SANCHEZ', 'ALEXANDER PADILLA', 'ADRIAN REMOLINA', 'RAFAEL ROJANO', 'OSCAR AVENDAÑO', 'EDGARDO GUTIERREZ', 'JAIDER SANCHEZ', 'JORGE GALEANO', 'EDWIN MORENO', 'CARLOS LAMARCA'] },                    
+            { nombre: 'LIDER CEDROS MUSIC', grupo: 'DEPARTAMENTO DE SERVICIO', logo: 'img/catedral.png', capitan: 'JAFET VALENCIA CARRILLO', jugadores: ['JOSE MENDEZ', 'ANGEL RIVERA', 'ANDRES CASTRO', 'JAVIER MARULANDA', 'JUAN ALGARIN', 'JESUS CASTILLO', 'MIGUEK SUAREZ', 'YORYI CASTILLO', 'GLEIDER CASTILLO', 'CAMILO PEDRAZA', 'RAFAEL GONZALEZ', 'JHONATAN RUEDA', 'JESUS MOLINA', 'SEBASTIAN ALVAREZ'] },
+            { nombre: 'LIDER GESTION DE RIESGO', grupo: 'DEPARTAMENTO DE SERVICIO', logo: 'img/catedral.png', capitan: 'ANDRES FELIPE JIMENEZ ', jugadores: ['KEVIN AMARIS', 'JESUS MACEA', 'ALEX SANCHEZ', 'ALEXANDER PADILLA', 'ADRIAN REMOLINA', 'RAFAEL ROJANO', 'OSCAR AVENDAÑO', 'EDGARDO GUTIERREZ', 'JAIDER SANCHEZ', 'JORGE GALEANO', 'EDWIN MORENO', 'CARLOS LAMARCA'] },                    
+            { nombre: 'LIDER PRIMERA IMPRESIÓN', grupo: 'DEPARTAMENTO DE SERVICIO', logo: 'img/catedral.png', capitan: 'JAFET VALENCIA CARRILLO', jugadores: ['JOSE MENDEZ', 'ANGEL RIVERA', 'ANDRES CASTRO', 'JAVIER MARULANDA', 'JUAN ALGARIN', 'JESUS CASTILLO', 'MIGUEK SUAREZ', 'YORYI CASTILLO', 'GLEIDER CASTILLO', 'CAMILO PEDRAZA', 'RAFAEL GONZALEZ', 'JHONATAN RUEDA', 'JESUS MOLINA', 'SEBASTIAN ALVAREZ'] },
+           
+            /* { nombre: 'LOS DE LA CINCO', grupo: 'C', logo: 'img/losdelcinco.png', capitan: 'VICTOR PEÑA', jugadores: ['GOBER VALENCIA', 'JONATHAN GARCIA', 'MARTIN MENDOZA', 'HUGO ZAMBRANO', 'ENDERSON CARABALLO', 'WILMAN DAVID', 'OSCAR BROCHERO', 'ANGEL MARTINEZ', 'BRAYAN RAMOS', 'JUGADOR 11', 'JUGADOR 12'] },
+            { nombre: 'LITIGANTES FC', grupo: 'C', logo: 'img/litigantes.jpg', capitan: 'NICOLAS ROJAS', jugadores: ['MARIO VARELA', 'CARLOS VARELA', 'LUIS AVILA', 'EDUARDO SANCHEZ', 'FABIAN PAREDES', 'SEBASTIAN GONZALEZ', 'MOISES PAREJO', 'BRAYAN ARRIETA', 'VICTOR LOPEZ', 'JUAN PARODI', 'BRAYAN SANTOS'] },
+             */
+           
+            // Grupo D
+            { nombre: 'LIDER EVANGELIO', grupo: 'EVANGELIO Y ALCANCE', logo: 'img/catedral.png', capitan: 'LUIS EDUARDO BOTERO ', jugadores: ['JUGADOR2', 'JUGADOR 3', 'JUGADOR 4', 'JUGADOR 5', 'JUGADOR 6', 'JUGADOR 7', 'JUGADOR 8', 'JUGADOR 9', 'JUGADOR 10', 'JUGADOR 11', 'JUGADOR 12'] },                   
+            { nombre: 'LIDER MISIÓN', grupo: 'EVANGELIO Y ALCANCE', logo: 'img/catedral.png', capitan: 'LUIS EDUARDO BOTERO ', jugadores: ['JUGADOR2', 'JUGADOR 3', 'JUGADOR 4', 'JUGADOR 5', 'JUGADOR 6', 'JUGADOR 7', 'JUGADOR 8', 'JUGADOR 9', 'JUGADOR 10', 'JUGADOR 11', 'JUGADOR 12'] },                   
+            { nombre: 'LIDER ALCANCE SOCIAL', grupo: 'EVANGELIO Y ALCANCE', logo: 'img/catedral.png', capitan: 'LUIS EDUARDO BOTERO ', jugadores: ['JUGADOR2', 'JUGADOR 3', 'JUGADOR 4', 'JUGADOR 5', 'JUGADOR 6', 'JUGADOR 7', 'JUGADOR 8', 'JUGADOR 9', 'JUGADOR 10', 'JUGADOR 11', 'JUGADOR 12'] },                   
+            
+            
+            /*{ nombre: 'EQUIPO 20 DE JULIO', grupo: 'D', logo: 'img/20julio.jpg', capitan: 'SEBASTIAN HERRERA', jugadores: ['NAREN RODELO', 'JHON OBREGON', 'SEBASTIAN SANCHEZ', 'ANGEL QUINTERO', 'RAFAEL CAMPO', 'JESUS SANCHEZ', 'SERGIO RODELO', 'JOSE MOLINA', 'J0SE GOMEZ', 'ADRIAN DIAZ', 'ENETH GONZALEZ', 'ALDAIR ACOSTA', 'JHONATAN SALCEDO', 'FERNANDO HERNANDEZ'] },
+            { nombre: 'OLIMPO FC', grupo: 'D', logo: 'img/olimpo.png', capitan: 'ANDRES DANILO RICARDO PUMAREJO', jugadores: ['JUGADOR 2', 'JUGADOR 3', 'JUGADOR 4', 'JUGADOR 5', 'JUGADOR 6', 'JUGADOR 7', 'JUGADOR 8', 'JUGADOR 9', 'JUGADOR 10', 'JUGADOR 11', 'JUGADOR 12'] }
+             */
+        ];
+        const DATOS_GOLEADORES = [
+           
+            { equipo: 'RED DE HOMBRES', nombre: 'DAVID', goles: 18 },           
+            { equipo: 'RED DE MUJERES', nombre: 'ROBERTO RESTREPO', goles: 21 },            
+            { equipo: 'LIDER AUDIOVISUALES', nombre: 'FAIDER BASTILLA', goles: 30 },
+            { equipo: 'PASTOR', nombre: 'JUNIOR COTES', goles: 5 },
+            { equipo: 'LIDER EVANGELISMO', nombre: 'SEBASTIAN ROJAS', goles: 18 },
+            
+           
+
+                       // Agrega aquí los goleadores
+            // { equipo: 'ESPARTANOS', nombre: 'Taylor Barrera', goles: 3 },
+            // { equipo: 'LOS COCOS FC', nombre: 'Juan Camilo Rosado', goles: 2 },
+        ];
+        let equiposData = DATOS_EQUIPOS.map((eq, idx) => ({
+            id: idx + 1,
+            nombre: eq.nombre,
+            grupo: '🌟 ' + eq.grupo,
+            logo: eq.logo,
+            capitan: eq.capitan,
+            jugadores: eq.jugadores
+        }));
+        function renderEquipos() {
+            const container = document.getElementById('equipos-container');
+            container.innerHTML = '';
+            equiposData.forEach(eq => {
+                const card = document.createElement('div');
+                card.className = 'equipo-card';
+                const logoHTML = eq.logo ? `<img src="${eq.logo}" alt="${eq.nombre}">` : '⚽';
+                card.innerHTML = `
+                    <div class="equipo-logo">${logoHTML}</div>
+                    <div class="equipo-nombre">${eq.nombre}</div>
+                    <div class="equipo-grupo">${eq.grupo}</div>
+                `;
+                card.onclick = () => verPlantilla(eq);
+                container.appendChild(card);
+            });
+        }
+
+        function verPlantilla(equipo) {
+            const logoHTML = equipo.logo ? `<img src="${equipo.logo}" alt="${equipo.nombre}">` : '⚽';
+            document.getElementById('modal-logo').innerHTML = logoHTML;
+            document.getElementById('modal-equipo-nombre').innerText = equipo.nombre;
+            document.getElementById('modal-equipo-grupo').innerText = equipo.grupo;
+            
+            const list = document.getElementById('modal-player-list');
+            list.innerHTML = `<li class="player-item captain"><span>${equipo.capitan}</span><strong>Capitán</strong></li>`;
+            equipo.jugadores.forEach(j => {
+                list.innerHTML += `<li class="player-item"><span>${j}</span></li>`;
+            });
+            document.getElementById('equipo-modal').classList.add('active');
+        }
+         function renderGoleadores() {
+            const container = document.getElementById('goleadores-container');
+            if (!container) return;
+            
+            // Ordenar cumpleaños por dias (ascendente)
+            const sorted = [...DATOS_GOLEADORES].sort((a, b) => a.goles - b.goles);
+            
+            let html = `
+                <table class="goleadores-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>MINISTERIO</th>
+                            <th>NOMBRES</th>
+                            <th>DIA</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            if (sorted.length === 0) {
+                html += `
+                    <tr>
+                        <td colspan="4" style="text-align:center;padding:20px;color:var(--text-secondary);">
+                            <i class="fa-solid fa-futbol" style="font-size:20px;display:block;margin-bottom:8px;"></i>
+                            No hay goleadores registrados aún.
+                        </td>
+                    </tr>
+                `;
+            } else {
+                sorted.forEach((g, idx) => {
+                    const topClass = idx === 0 ? 'top-scorer' : '';
+                    html += `
+                        <tr class="${topClass}">
+                            <td class="goleador-pos">${idx + 1}</td>
+                            <td><strong>${g.equipo}</strong></td>
+                            <td>${g.nombre}</td>
+                            <td><strong>${g.goles}</strong></td>
+                        </tr>
+                    `;
+                });
+            }
+            
+            html += `
+                    </tbody>
+                </table>
+            `;
+            
+            container.innerHTML = html;
+        }
+
+        // ============================================================
+        // CONTROL DE VISTAS
+        // ============================================================
+       
+        function switchView(viewId, element) {
+            document.querySelectorAll('.app-view').forEach(v => v.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            document.getElementById('view-' + viewId).classList.add('active');
+            element.classList.add('active');
+            window.scrollTo(0, 0);
+            
+            if (viewId === 'posiciones') renderTablaPosiciones();
+            if (viewId === 'fechas') renderFechas();
+            if (viewId === 'goleadores') renderGoleadores();
+            if (viewId === 'finales') {
+                // La lluvia dorada solo se crea UNA vez (la primera vez que
+                // el usuario entra a Finales). Si ya existe, no la duplicamos.
+                if (!lluviaDoradaCreada) {
+                    crearLluviaDorada();
+                    lluviaDoradaCreada = true;
+                }
+                renderBracket();
+            }
+        }
+
+
+         window.onload = function() {
+            renderEquipos();
+            
+            renderFechas();
+            renderGoleadores();
+        };
+    </script>
+    <script src="grafica.js"></script>
+</body>
+</html>
